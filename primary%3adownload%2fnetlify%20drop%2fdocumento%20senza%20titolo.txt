@@ -1,0 +1,384 @@
+﻿Option Explicit
+
+
+'========================
+' VARIABILI GLOBALI
+'========================
+
+
+Public Level As Integer
+Public EXP As Double
+Public NextEXP As Double
+Public StatPoints As Integer
+
+
+Public Forza As Integer
+Public Agilita As Integer
+Public Vitalita As Integer
+Public Intelligenza As Integer
+Public Percezione As Integer
+
+
+Public MonarchUnlocked As Boolean
+
+
+'========================
+' AVVIO SISTEMA
+'========================
+
+
+Sub AvviaSistema()
+
+
+Level = 1
+EXP = 0
+NextEXP = 100
+StatPoints = 0
+
+
+Forza = 0
+Agilita = 0
+Vitalita = 0
+Intelligenza = 0
+Percezione = 0
+
+
+MonarchUnlocked = False
+
+
+Call MostraStato
+Call MissioniFisiche
+Call MissioniGiornaliere
+
+
+MsgBox "Il Sistema è stato attivato.", vbInformation
+
+
+End Sub
+
+
+'========================
+' MOSTRA STATO
+'========================
+
+
+Sub MostraStato()
+
+
+Dim testo As String
+
+
+testo = "===== SISTEMA =====" & vbCrLf & vbCrLf & _
+"Livello: " & Level & vbCrLf & _
+"EXP: " & EXP & "/" & NextEXP & vbCrLf & _
+"Punti Statistica: " & StatPoints & vbCrLf & vbCrLf & _
+"Forza: " & Forza & vbCrLf & _
+"Agilità: " & Agilita & vbCrLf & _
+"Vitalità: " & Vitalita & vbCrLf & _
+"Intelligenza: " & Intelligenza & vbCrLf & _
+"Percezione: " & Percezione & vbCrLf
+
+
+If MonarchUnlocked = True Then
+testo = testo & vbCrLf & "MODALITÀ MONARCA ATTIVA"
+End If
+
+
+MsgBox testo, vbInformation
+
+
+End Sub
+
+
+'========================
+' AGGIUNTA EXP
+'========================
+
+
+Sub AggiungiEXP(valore As Double)
+
+
+EXP = EXP + valore
+
+
+If EXP >= NextEXP Then
+
+
+EXP = EXP - NextEXP
+Level = Level + 1
+StatPoints = StatPoints + 5
+NextEXP = NextEXP * 1.2
+
+
+MsgBox "LEVEL UP! Livello " & Level, vbInformation
+
+
+If Level >= 100 And MonarchUnlocked = False Then
+MonarchUnlocked = True
+MsgBox "Modalità Monarca sbloccata!", vbCritical
+End If
+
+
+End If
+
+
+Call MostraStato
+
+
+End Sub
+
+
+'========================
+' DISTRIBUZIONE STAT
+'========================
+
+
+Sub AggiungiForza()
+
+
+If StatPoints > 0 Then
+Forza = Forza + 1
+StatPoints = StatPoints - 1
+End If
+
+
+Call MostraStato
+
+
+End Sub
+
+
+Sub AggiungiAgilita()
+
+
+If StatPoints > 0 Then
+Agilita = Agilita + 1
+StatPoints = StatPoints - 1
+End If
+
+
+Call MostraStato
+
+
+End Sub
+
+
+Sub AggiungiVitalita()
+
+
+If StatPoints > 0 Then
+Vitalita = Vitalita + 1
+StatPoints = StatPoints - 1
+End If
+
+
+Call MostraStato
+
+
+End Sub
+
+
+Sub AggiungiIntelligenza()
+
+
+If StatPoints > 0 Then
+Intelligenza = Intelligenza + 1
+StatPoints = StatPoints - 1
+End If
+
+
+Call MostraStato
+
+
+End Sub
+
+
+Sub AggiungiPercezione()
+
+
+If StatPoints > 0 Then
+Percezione = Percezione + 1
+StatPoints = StatPoints - 1
+End If
+
+
+Call MostraStato
+
+
+End Sub
+
+
+'========================
+' MISSIONI FISICHE
+'========================
+
+
+Sub MissioniFisiche()
+
+
+Dim testo As String
+
+
+testo = "MISSIONI FISICHE OBBLIGATORIE:" & vbCrLf & vbCrLf & _
+"100 Flessioni" & vbCrLf & _
+"100 Addominali" & vbCrLf & _
+"100 Squat" & vbCrLf & _
+"10 km di corsa"
+
+
+MsgBox testo, vbExclamation
+
+
+End Sub
+
+
+'========================
+' COMPLETA MISSIONI FISICHE
+'========================
+
+
+Sub CompletaMissioneFisica()
+
+
+Call AggiungiEXP(80)
+
+
+MsgBox "Missione fisica completata."
+
+
+End Sub
+
+
+'========================
+' MISSIONI GIORNALIERE
+'========================
+
+
+Sub MissioniGiornaliere()
+
+
+Dim m1 As String
+Dim m2 As String
+Dim m3 As String
+
+
+Randomize
+
+
+Select Case Int(Rnd * 5)
+
+
+Case 0
+m1 = "Studiare 30 minuti"
+
+
+Case 1
+m1 = "Leggere 20 pagine"
+
+
+Case 2
+m1 = "Pulire la scrivania"
+
+
+Case 3
+m1 = "Bere 2L di acqua"
+
+
+Case 4
+m1 = "Meditare 10 minuti"
+
+
+End Select
+
+
+Select Case Int(Rnd * 5)
+
+
+Case 0
+m2 = "Scrivere obiettivi giornalieri"
+
+
+Case 1
+m2 = "Fare stretching"
+
+
+Case 2
+m2 = "Camminare 30 minuti"
+
+
+Case 3
+m2 = "Studiare 20 minuti"
+
+
+Case 4
+m2 = "Ridurre social media"
+
+
+End Select
+
+
+Select Case Int(Rnd * 5)
+
+
+Case 0
+m3 = "Dormire 8 ore"
+
+
+Case 1
+m3 = "Allenamento leggero"
+
+
+Case 2
+m3 = "Imparare qualcosa di nuovo"
+
+
+Case 3
+m3 = "Bere acqua"
+
+
+Case 4
+m3 = "Scrivere diario"
+
+
+End Select
+
+
+MsgBox "MISSIONI GIORNALIERE:" & vbCrLf & vbCrLf & _
+m1 & vbCrLf & _
+m2 & vbCrLf & _
+m3
+
+
+End Sub
+
+
+'========================
+' COMPLETA MISSIONE GIORNALIERA
+'========================
+
+
+Sub CompletaMissione()
+
+
+Call AggiungiEXP(40)
+
+
+End Sub
+
+
+'========================
+' RESET GIORNALIERO
+'========================
+
+
+Sub ResetGiornaliero()
+
+
+Call MissioniFisiche
+Call MissioniGiornaliere
+
+
+MsgBox "Nuove missioni giornaliere generate."
+
+
+End Sub
